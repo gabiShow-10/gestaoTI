@@ -2,14 +2,14 @@ const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3014;
 
-// Importar rotas
+//[FLUXO] Importar rotas
 const tecnicosRouter = require('./src/routes/tecnicos');
 const chamadosRouter = require('./src/routes/chamados');
 
-// Middleware
+// [FLUXO] Middleware
 app.use(express.json());
 
-// Rota de saúde da API
+//[FLUXO] Rota de saúde da API
 app.get('/api/v1/health', (req, res) => {
     res.status(200).json({
         status: 'OK',
@@ -18,20 +18,20 @@ app.get('/api/v1/health', (req, res) => {
     });
 });
 
-// Rota de técnicos
+// [FLUXO] Rota de técnicos
 app.use('/api/v1/tecnicos', tecnicosRouter);
 
-// Rota de chamados
+// [FLUXO] Rota de chamados
 app.use('/api/v1/chamados', chamadosRouter);
 
-// Rota inexistente -> 404 em JSON
+// [ERRO] Rota inexistente -> 404 em JSON
 app.use((req, res) => {
     res.status(404).json({
         erro: 'Rota nao encontrada.'
     });
 });
 
-// Tratamento de erros: JSON malformado -> 400, qualquer outro -> 500
+// [ERRO] Tratamento de erros: JSON malformado -> 400, qualquer outro -> 500
 app.use((err, req, res, next) => {
     if (
         err instanceof SyntaxError &&

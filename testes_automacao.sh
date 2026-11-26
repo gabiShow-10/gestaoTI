@@ -188,4 +188,4 @@ executar_testes() {
 executar_testes 2>&1 | tee "$LOG"
 RESULTADO=${PIPESTATUS[0]}
 rm -f "$TMP"
-exit "$RESULTADO"
+	exit "$RESULTADO"

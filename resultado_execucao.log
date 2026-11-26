@@ -1,6 +1,6 @@
 ==================================================
  AUDITORIA DA API - CHAMADOS DE SUPORTE T.I.
- Data/Hora: Thu Nov 12 04:13:05 PM UTC 2026
+ Data/Hora: qui 12 nov 2026 10:09:45 -03
  Base: http://localhost:3014/api/v1
 ==================================================
 
@@ -70,7 +70,7 @@
  POST /tecnicos
  [PASSOU] HTTP 201 (esperado 201)
 {
-  "id": 6,
+  "id": 4,
   "nome": "Teste Automacao",
   "email": "teste@empresa.com",
   "especialidade": "REDES",
@@ -90,10 +90,10 @@
 }
 
 >>> Buscar técnico por ID
- GET /tecnicos/6
+ GET /tecnicos/4
  [PASSOU] HTTP 200 (esperado 200)
 {
-  "id": 6,
+  "id": 4,
   "nome": "Teste Automacao",
   "email": "teste@empresa.com",
   "especialidade": "REDES",
@@ -108,10 +108,10 @@
 }
 
 >>> Substituir técnico (PUT)
- PUT /tecnicos/6
+ PUT /tecnicos/4
  [PASSOU] HTTP 200 (esperado 200)
 {
-  "id": 6,
+  "id": 4,
   "nome": "Teste Atualizado",
   "email": "novo@empresa.com",
   "especialidade": "SOFTWARE",
@@ -119,7 +119,7 @@
 }
 
 >>> PUT incompleto (400)
- PUT /tecnicos/6
+ PUT /tecnicos/4
  [PASSOU] HTTP 400 (esperado 400)
 {
   "erro": "Payload invalido.",
@@ -137,10 +137,10 @@
 }
 
 >>> Atualizar parcialmente (PATCH)
- PATCH /tecnicos/6
+ PATCH /tecnicos/4
  [PASSOU] HTTP 200 (esperado 200)
 {
-  "id": 6,
+  "id": 4,
   "nome": "Teste Atualizado",
   "email": "novo@empresa.com",
   "especialidade": "SOFTWARE",
@@ -149,14 +149,14 @@
  [PASSOU] status após o PATCH: INATIVO
 
 >>> PATCH sem campos (400)
- PATCH /tecnicos/6
+ PATCH /tecnicos/4
  [PASSOU] HTTP 400 (esperado 400)
 {
   "erro": "Envie ao menos um campo para atualizar: nome, email, especialidade, status."
 }
 
 >>> PATCH com status inválido (400)
- PATCH /tecnicos/6
+ PATCH /tecnicos/4
  [PASSOU] HTTP 400 (esperado 400)
 {
   "erro": "Payload invalido.",
@@ -173,12 +173,12 @@
 }
 
 >>> Remover técnico
- DELETE /tecnicos/6
+ DELETE /tecnicos/4
  [PASSOU] HTTP 200 (esperado 200)
 {
   "mensagem": "Tecnico removido com sucesso.",
   "tecnico": {
-    "id": 6,
+    "id": 4,
     "nome": "Teste Atualizado",
     "email": "novo@empresa.com",
     "especialidade": "SOFTWARE",
@@ -188,14 +188,14 @@
 }
 
 >>> Remover de novo (404)
- DELETE /tecnicos/6
+ DELETE /tecnicos/4
  [PASSOU] HTTP 404 (esperado 404)
 {
   "erro": "Tecnico nao encontrado."
 }
 
 >>> Remover de novo (404)
- DELETE /tecnicos/6
+ DELETE /tecnicos/4
  [PASSOU] HTTP 404 (esperado 404)
 {
   "erro": "Tecnico nao encontrado."
@@ -207,7 +207,7 @@
  POST /tecnicos
  [PASSOU] HTTP 201 (esperado 201)
 {
-  "id": 7,
+  "id": 5,
   "nome": "Tecnico Auxiliar",
   "email": "aux@empresa.com",
   "especialidade": "HARDWARE",
@@ -223,11 +223,11 @@
     "titulo": "Sem acesso à internet",
     "descricao": "Setor financeiro sem conexão desde as 8h.",
     "prioridade": "ALTA",
-    "status": "EM_ANDAMENTO",
+    "status": "RESOLVIDO",
     "solicitante": "Setor Financeiro",
     "tecnicoId": 1,
-    "criadoEm": "2026-11-12T16:12:23.784Z",
-    "atualizadoEm": "2026-11-12T16:12:23.785Z"
+    "criadoEm": "2026-11-12T13:08:36.330Z",
+    "atualizadoEm": "2026-11-12T13:09:24.777Z"
   },
   {
     "id": 2,
@@ -237,19 +237,19 @@
     "status": "ABERTO",
     "solicitante": "Setor Comercial",
     "tecnicoId": 2,
-    "criadoEm": "2026-11-12T16:12:23.785Z",
-    "atualizadoEm": "2026-11-12T16:12:23.785Z"
+    "criadoEm": "2026-11-12T13:08:36.330Z",
+    "atualizadoEm": "2026-11-12T13:08:36.330Z"
   },
   {
-    "id": 3,
-    "titulo": "Troca de mouse",
-    "descricao": "Mouse da recepção parou de funcionar.",
-    "prioridade": "BAIXA",
+    "id": 4,
+    "titulo": "Impressora travada",
+    "descricao": "Papel enroscado",
+    "prioridade": "MEDIA",
+    "solicitante": "RH",
     "status": "ABERTO",
-    "solicitante": "Recepção",
-    "tecnicoId": null,
-    "criadoEm": "2026-11-12T16:12:23.785Z",
-    "atualizadoEm": "2026-11-12T16:12:23.785Z"
+    "tecnicoId": 1,
+    "criadoEm": "2026-11-12T13:09:09.903Z",
+    "atualizadoEm": "2026-11-12T13:09:09.903Z"
   }
 ]
 
@@ -265,19 +265,19 @@
     "status": "ABERTO",
     "solicitante": "Setor Comercial",
     "tecnicoId": 2,
-    "criadoEm": "2026-11-12T16:12:23.785Z",
-    "atualizadoEm": "2026-11-12T16:12:23.785Z"
+    "criadoEm": "2026-11-12T13:08:36.330Z",
+    "atualizadoEm": "2026-11-12T13:08:36.330Z"
   },
   {
-    "id": 3,
-    "titulo": "Troca de mouse",
-    "descricao": "Mouse da recepção parou de funcionar.",
-    "prioridade": "BAIXA",
+    "id": 4,
+    "titulo": "Impressora travada",
+    "descricao": "Papel enroscado",
+    "prioridade": "MEDIA",
+    "solicitante": "RH",
     "status": "ABERTO",
-    "solicitante": "Recepção",
-    "tecnicoId": null,
-    "criadoEm": "2026-11-12T16:12:23.785Z",
-    "atualizadoEm": "2026-11-12T16:12:23.785Z"
+    "tecnicoId": 1,
+    "criadoEm": "2026-11-12T13:09:09.903Z",
+    "atualizadoEm": "2026-11-12T13:09:09.903Z"
   }
 ]
 
@@ -290,11 +290,11 @@
     "titulo": "Sem acesso à internet",
     "descricao": "Setor financeiro sem conexão desde as 8h.",
     "prioridade": "ALTA",
-    "status": "EM_ANDAMENTO",
+    "status": "RESOLVIDO",
     "solicitante": "Setor Financeiro",
     "tecnicoId": 1,
-    "criadoEm": "2026-11-12T16:12:23.784Z",
-    "atualizadoEm": "2026-11-12T16:12:23.785Z"
+    "criadoEm": "2026-11-12T13:08:36.330Z",
+    "atualizadoEm": "2026-11-12T13:09:24.777Z"
   }
 ]
 
@@ -307,11 +307,22 @@
     "titulo": "Sem acesso à internet",
     "descricao": "Setor financeiro sem conexão desde as 8h.",
     "prioridade": "ALTA",
-    "status": "EM_ANDAMENTO",
+    "status": "RESOLVIDO",
     "solicitante": "Setor Financeiro",
     "tecnicoId": 1,
-    "criadoEm": "2026-11-12T16:12:23.784Z",
-    "atualizadoEm": "2026-11-12T16:12:23.785Z"
+    "criadoEm": "2026-11-12T13:08:36.330Z",
+    "atualizadoEm": "2026-11-12T13:09:24.777Z"
+  },
+  {
+    "id": 4,
+    "titulo": "Impressora travada",
+    "descricao": "Papel enroscado",
+    "prioridade": "MEDIA",
+    "solicitante": "RH",
+    "status": "ABERTO",
+    "tecnicoId": 1,
+    "criadoEm": "2026-11-12T13:09:09.903Z",
+    "atualizadoEm": "2026-11-12T13:09:09.903Z"
   }
 ]
 
@@ -325,9 +336,9 @@
   "prioridade": "MEDIA",
   "solicitante": "RH",
   "status": "ABERTO",
-  "tecnicoId": 7,
-  "criadoEm": "2026-11-12T16:13:06.087Z",
-  "atualizadoEm": "2026-11-12T16:13:06.087Z"
+  "tecnicoId": 5,
+  "criadoEm": "2026-11-12T13:09:46.245Z",
+  "atualizadoEm": "2026-11-12T13:09:46.245Z"
 }
  [PASSOU] prioridade normalizada para maiúsculo: MEDIA
  [PASSOU] status padrão do chamado: ABERTO
@@ -369,9 +380,9 @@
   "prioridade": "MEDIA",
   "solicitante": "RH",
   "status": "ABERTO",
-  "tecnicoId": 7,
-  "criadoEm": "2026-11-12T16:13:06.087Z",
-  "atualizadoEm": "2026-11-12T16:13:06.087Z"
+  "tecnicoId": 5,
+  "criadoEm": "2026-11-12T13:09:46.245Z",
+  "atualizadoEm": "2026-11-12T13:09:46.245Z"
 }
 
 >>> Buscar chamado inexistente (404)
@@ -391,9 +402,9 @@
   "prioridade": "BAIXA",
   "solicitante": "RH",
   "status": "EM_ANDAMENTO",
-  "tecnicoId": 7,
-  "criadoEm": "2026-11-12T16:13:06.087Z",
-  "atualizadoEm": "2026-11-12T16:13:06.190Z"
+  "tecnicoId": 5,
+  "criadoEm": "2026-11-12T13:09:46.245Z",
+  "atualizadoEm": "2026-11-12T13:09:46.307Z"
 }
 
 >>> PUT incompleto (400)
@@ -425,9 +436,9 @@
   "prioridade": "BAIXA",
   "solicitante": "RH",
   "status": "RESOLVIDO",
-  "tecnicoId": 7,
-  "criadoEm": "2026-11-12T16:13:06.087Z",
-  "atualizadoEm": "2026-11-12T16:13:06.236Z"
+  "tecnicoId": 5,
+  "criadoEm": "2026-11-12T13:09:46.245Z",
+  "atualizadoEm": "2026-11-12T13:09:46.342Z"
 }
  [PASSOU] status após o PATCH: RESOLVIDO
 
@@ -453,12 +464,12 @@
 }
 
 >>> Remover técnico auxiliar (desvincula os chamados dele)
- DELETE /tecnicos/7
+ DELETE /tecnicos/5
  [PASSOU] HTTP 200 (esperado 200)
 {
   "mensagem": "Tecnico removido com sucesso.",
   "tecnico": {
-    "id": 7,
+    "id": 5,
     "nome": "Tecnico Auxiliar",
     "email": "aux@empresa.com",
     "especialidade": "HARDWARE",
@@ -479,8 +490,8 @@
   "solicitante": "RH",
   "status": "RESOLVIDO",
   "tecnicoId": null,
-  "criadoEm": "2026-11-12T16:13:06.087Z",
-  "atualizadoEm": "2026-11-12T16:13:06.304Z"
+  "criadoEm": "2026-11-12T13:09:46.245Z",
+  "atualizadoEm": "2026-11-12T13:09:46.381Z"
 }
  [PASSOU] tecnicoId do chamado agora é null: null
 
@@ -497,8 +508,8 @@
     "solicitante": "RH",
     "status": "RESOLVIDO",
     "tecnicoId": null,
-    "criadoEm": "2026-11-12T16:13:06.087Z",
-    "atualizadoEm": "2026-11-12T16:13:06.304Z"
+    "criadoEm": "2026-11-12T13:09:46.245Z",
+    "atualizadoEm": "2026-11-12T13:09:46.381Z"
   }
 }
 
