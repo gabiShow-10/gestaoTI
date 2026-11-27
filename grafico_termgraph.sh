@@ -12,7 +12,7 @@ trap 'rm -f "$TMP_PRIORIDADE" "$TMP_STATUS"' EXIT
 
 # [ERRO] Verifica instalação do termgraph
 if ! command -v termgraph >/dev/null 2>&1; then
-  echo "[ERRO] 'termgraph' não encontrado. Instale com: python3 -m venv .venv && .venv/bin/pip install termgraph" >&2
+  echo "[ERRO] 'termgraph' não encontrado. Instale com: python3 -m pip install --user --break-system-packages termgraph" >&2
   exit 1
 fi
 
