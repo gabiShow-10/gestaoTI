@@ -1,0 +1,4 @@
+"ID","TÍTULO","PRIORIDADE","STATUS"
+1,"Sem acesso à internet","ALTA","EM_ANDAMENTO"
+2,"Erro ao abrir o ERP","CRITICA","ABERTO"
+3,"Troca de mouse","BAIXA","ABERTO"

@@ -5,6 +5,7 @@ const PORT = process.env.PORT || 3014;
 // [FLUXO] Importar rotas
 const tecnicosRouter = require('./src/routes/tecnicos');
 const chamadosRouter = require('./src/routes/chamados');
+const dashboardRouter = require('./src/routes/dashboard');
 
 // [FLUXO] Middleware para interpretar JSON
 app.use(express.json());
@@ -24,6 +25,8 @@ app.use('/api/v1/tecnicos', tecnicosRouter);
 
 // [FLUXO] Encaminhar requisições de chamados
 app.use('/api/v1/chamados', chamadosRouter);
+// [FLUXO] Encaminhar requisições do dashboard
+app.use('/api/v1/dashboard', dashboardRouter);
 
 // [ERRO] Tratar rotas inexistentes (404)
 app.use((req, res) => {
