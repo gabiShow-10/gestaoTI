@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3014;
 
@@ -27,6 +28,16 @@ app.use('/api/v1/tecnicos', tecnicosRouter);
 app.use('/api/v1/chamados', chamadosRouter);
 // [FLUXO] Encaminhar requisições do dashboard
 app.use('/api/v1/dashboard', dashboardRouter);
+
+// [FLUXO] Páginas web (abrir no Chrome), todas dentro de /gt
+// http://10.85.198.243:3014/gt/chamado  -> formulário para abrir chamados
+// http://10.85.198.243:3014/gt/tecnicos -> painel dos técnicos com os gráficos
+const PASTA_PUBLIC = path.join(__dirname, 'public');
+
+// [FLUXO] Endereços sem página definida levam para o formulário
+app.get(['/', '/gt', '/gt/'], (req, res) => res.redirect('/gt/chamado'));
+app.get('/gt/chamado', (req, res) => res.sendFile(path.join(PASTA_PUBLIC, 'chamado.html')));
+app.get('/gt/tecnicos', (req, res) => res.sendFile(path.join(PASTA_PUBLIC, 'tecnicos.html')));
 
 // [ERRO] Tratar rotas inexistentes (404)
 app.use((req, res) => {
@@ -58,6 +69,9 @@ app.use((err, req, res, next) => {
 });
 
 // [FLUXO] Iniciar servidor
-app.listen(PORT, () => {
+// [FLUXO] '0.0.0.0' = aceitar conexões de outras máquinas da rede (não só localhost)
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`[Chamados T.I.] API rodando na porta ${PORT}`);
+    console.log(`[Chamados T.I.] Abrir chamado:   http://10.85.198.243:${PORT}/gt/chamado`);
+    console.log(`[Chamados T.I.] Painel técnicos: http://10.85.198.243:${PORT}/gt/tecnicos`);
 });

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abrir Chamado - Suporte T.I.</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #eef1f5;
+      color: #1f2933;
+    }
+    header {
+      background: #1e3a5f;
+      color: #fff;
+      padding: 16px 24px;
+    }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 4px 0 0; font-size: 14px; opacity: .8; }
+    main {
+      max-width: 560px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+    form {
+      background: #fff;
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      margin: 16px 0 6px;
+    }
+    label:first-child { margin-top: 0; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1px solid #c3cad3;
+      border-radius: 6px;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      background: #2563eb;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    button:disabled { background: #94a3b8; cursor: wait; }
+    .mensagem {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      display: none;
+    }
+    .sucesso { display: block; background: #dcfce7; color: #166534; }
+    .erro { display: block; background: #fee2e2; color: #991b1b; }
+    .mensagem ul { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Suporte T.I. — Abrir Chamado</h1>
+    <p>Descreva o problema e a equipe de T.I. vai atender.</p>
+  </header>
+
+  <main>
+    <form id="formChamado">
+      <label for="solicitante">Seu nome ou setor</label>
+      <input id="solicitante" name="solicitante" placeholder="Ex: Setor Financeiro" required>
+
+      <label for="titulo">Título do problema</label>
+      <input id="titulo" name="titulo" placeholder="Ex: Impressora travada" required>
+
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" name="descricao" placeholder="Conte o que está acontecendo" required></textarea>
+
+      <label for="prioridade">Prioridade</label>
+      <select id="prioridade" name="prioridade">
+        <option value="BAIXA">Baixa</option>
+        <option value="MEDIA" selected>Média</option>
+        <option value="ALTA">Alta</option>
+        <option value="CRITICA">Crítica</option>
+      </select>
+
+      <button type="submit" id="botao">Abrir chamado</button>
+      <div id="mensagem" class="mensagem"></div>
+    </form>
+  </main>
+
+  <script>
+    // [FLUXO] Pegar os elementos da página
+    const form = document.getElementById('formChamado');
+    const botao = document.getElementById('botao');
+    const mensagem = document.getElementById('mensagem');
+
+    // [FLUXO] Mostrar uma mensagem de sucesso ou erro na tela
+    function mostrarMensagem(tipo, html) {
+      mensagem.className = 'mensagem ' + tipo;
+      mensagem.innerHTML = html;
+    }
+
+    // [TRANSF] Escapar texto antes de colocar no HTML (evita quebrar a página)
+    function escapar(texto) {
+      const div = document.createElement('div');
+      div.textContent = texto;
+      return div.innerHTML;
+    }
+
+    // [FLUXO] Ao enviar o formulário, mandar o chamado para a API
+    form.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      botao.disabled = true;
+
+      // [TRANSF] Transformar os campos do formulário em um objeto JSON
+      const chamado = {
+        titulo: form.titulo.value,
+        descricao: form.descricao.value,
+        solicitante: form.solicitante.value,
+        prioridade: form.prioridade.value
+      };
+
+      try {
+        // [FLUXO] POST /api/v1/chamados (mesma rota do CRUD)
+        const resposta = await fetch('/api/v1/chamados', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(chamado)
+        });
+        const dados = await resposta.json();
+
+        // [ERRO] API recusou o chamado (400 ou 404): mostrar os detalhes
+        if (!resposta.ok) {
+          const detalhes = (dados.detalhes || []).map((d) => '<li>' + escapar(d) + '</li>').join('');
+          mostrarMensagem('erro', '<strong>[ERRO] ' + escapar(dados.erro || 'Não foi possível abrir o chamado.') + '</strong>' +
+            (detalhes ? '<ul>' + detalhes + '</ul>' : ''));
+          return;
+        }
+
+        // [FLUXO] Chamado criado (201): mostrar o número e limpar o formulário
+        mostrarMensagem('sucesso', '<strong>Chamado #' + dados.id + ' aberto com sucesso!</strong><br>Status: ' + dados.status);
+        form.reset();
+      } catch (err) {
+        // [ERRO] Servidor fora do ar ou sem rede
+        mostrarMensagem('erro', '<strong>[ERRO] Não foi possível conectar ao servidor.</strong>');
+      } finally {
+        botao.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

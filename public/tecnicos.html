@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel dos Técnicos - Suporte T.I.</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --fundo: #0b1120;
+      --card: #151e32;
+      --card2: #1c2740;
+      --borda: #2a3654;
+      --texto: #e2e8f0;
+      --fraco: #94a3b8;
+      --destaque: #60a5fa;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
+    }
+
+    /* ---------- topo ---------- */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 28px;
+      background: linear-gradient(90deg, #13203d, #151e32);
+      border-bottom: 1px solid var(--borda);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .marca { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: #2563eb;
+      display: grid; place-items: center;
+      font-weight: bold; font-size: 15px;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    header small { color: var(--fraco); font-size: 12px; }
+    #atualizacao {
+      font-size: 13px; color: var(--fraco);
+      background: var(--card2);
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--borda);
+    }
+    #atualizacao .ponto {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      margin-right: 6px;
+      animation: pulsar 1.5s infinite;
+    }
+    #atualizacao.offline .ponto { background: #ef4444; animation: none; }
+    @keyframes pulsar { 50% { opacity: .3; } }
+
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+    #erro {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: #7f1d1d;
+      border-radius: 8px;
+    }
+
+    /* ---------- números do topo ---------- */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 16px 18px;
+      border-left: 4px solid var(--cor, var(--destaque));
+    }
+    .kpi span { font-size: 12px; color: var(--fraco); text-transform: uppercase; letter-spacing: .5px; }
+    .kpi strong { display: block; font-size: 32px; margin-top: 6px; }
+
+    /* ---------- cards dos gráficos ---------- */
+    .graficos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+    .card .sub { margin: 0 0 18px; font-size: 12px; color: var(--fraco); }
+
+    /* gráfico de colunas (prioridade) */
+    .colunas {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 14px;
+      height: 200px;
+      border-bottom: 1px solid var(--borda);
+      padding: 0 8px;
+    }
+    .coluna {
+      flex: 1;
+      max-width: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      cursor: default;
+    }
+    .coluna .qtd { font-size: 14px; font-weight: bold; margin-bottom: 6px; }
+    .coluna .bloco {
+      width: 100%;
+      border-radius: 4px 4px 0 0;
+      transition: height .6s ease;
+      min-height: 2px;
+    }
+    .coluna:hover .bloco { filter: brightness(1.2); }
+    .eixo {
+      display: flex;
+      justify-content: space-around;
+      gap: 14px;
+      padding: 8px 8px 0;
+      font-size: 12px;
+      color: var(--fraco);
+    }
+    .eixo span { flex: 1; max-width: 60px; text-align: center; }
+
+    /* gráfico de rosca (status) */
+    .rosca-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .rosca { position: relative; width: 190px; height: 190px; }
+    .rosca svg { transform: rotate(-90deg); }
+    .rosca circle.fatia { transition: stroke-dasharray .6s ease, stroke-dashoffset .6s ease; cursor: default; }
+    .rosca circle.fatia:hover { stroke-width: 30; }
+    .rosca .centro {
+      position: absolute; inset: 0;
+      display: grid; place-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+    .rosca .centro strong { font-size: 30px; }
+    .rosca .centro span { font-size: 12px; color: var(--fraco); }
+    .legenda { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+    .legenda li { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+    .legenda i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .legenda b { margin-left: auto; padding-left: 16px; }
+
+    /* barras horizontais (por técnico) */
+    .linha {
+      display: grid;
+      grid-template-columns: 120px 1fr 34px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .linha .nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .trilho { height: 18px; background: var(--card2); border-radius: 4px; overflow: hidden; }
+    .barra { height: 100%; width: 0; border-radius: 0 4px 4px 0; background: var(--destaque); transition: width .6s ease; }
+    .barra.sem { background: #64748b; }
+    .linha .num { text-align: right; font-weight: bold; }
+
+    /* ---------- lista de chamados ---------- */
+    .lista-topo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filtros input, .filtros select, .modal select {
+      background: var(--card2);
+      color: var(--texto);
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .filtros input { width: 200px; }
+    .tabela-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      color: var(--fraco);
+      font-weight: normal;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: .5px;
+      padding: 10px;
+      border-bottom: 1px solid var(--borda);
+    }
+    td { padding: 12px 10px; border-bottom: 1px solid #1f2a44; }
+    tbody tr { cursor: pointer; transition: background .15s; }
+    tbody tr:hover { background: var(--card2); }
+    .vazio { text-align: center; color: var(--fraco); padding: 24px; cursor: default; }
+
+    .etiqueta {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    /* ---------- janela de detalhes ---------- */
+    .fundo-modal {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.6);
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .fundo-modal.aberto { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .modal-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .modal h3 { margin: 0; font-size: 20px; }
+    .modal .num-chamado { color: var(--fraco); font-size: 13px; }
+    .fechar {
+      background: none; border: none; color: var(--fraco);
+      font-size: 26px; cursor: pointer; line-height: 1;
+    }
+    .descricao {
+      background: var(--card2);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 16px 0;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .detalhes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: 13px; }
+    .detalhes > div > span { display: block; color: var(--fraco); font-size: 11px; text-transform: uppercase; margin-bottom: 4px; }
+    .acoes {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--borda);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .acoes label { font-size: 12px; color: var(--fraco); display: block; margin-bottom: 6px; }
+    .acoes select { width: 100%; }
+    .salvar {
+      grid-column: 1 / -1;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .salvar:hover { background: #1d4ed8; }
+    .salvar:disabled { background: #475569; cursor: wait; }
+    #msgModal { grid-column: 1 / -1; font-size: 13px; min-height: 18px; }
+
+    /* dica que aparece ao passar o mouse nos gráficos */
+    #dica {
+      position: fixed;
+      pointer-events: none;
+      background: #020617;
+      border: 1px solid var(--borda);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+      z-index: 20;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 14px 16px; }
+      .detalhes, .acoes { grid-template-columns: 1fr; }
+      .filtros input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="marca">
+      <div class="logo">GT</div>
+      <div>
+        <h1>Painel dos Técnicos</h1>
+        <small>gestaoTI — chamados em tempo real</small>
+      </div>
+    </div>
+    <div id="atualizacao"><span class="ponto"></span><span id="hora">carregando...</span></div>
+  </header>
+
+  <main>
+    <div id="erro"></div>
+
+    <!-- Números do topo -->
+    <section class="kpis">
+      <div class="kpi" style="--cor:#60a5fa"><span>Total de chamados</span><strong id="kTotal">-</strong></div>
+      <div class="kpi" style="--cor:#eab308"><span>Abertos</span><strong id="kAbertos">-</strong></div>
+      <div class="kpi" style="--cor:#3b82f6"><span>Em andamento</span><strong id="kAndamento">-</strong></div>
+      <div class="kpi" style="--cor:#ef4444"><span>Críticos abertos</span><strong id="kCriticos">-</strong></div>
+      <div class="kpi" style="--cor:#22c55e"><span>Técnicos ativos</span><strong id="kTecnicos">-</strong></div>
+    </section>
+
+    <!-- Gráficos -->
+    <section class="graficos">
+      <div class="card">
+        <h2>Chamados por prioridade</h2>
+        <p class="sub">Gráfico de colunas</p>
+        <div class="colunas" id="graficoPrioridade"></div>
+        <div class="eixo" id="eixoPrioridade"></div>
+      </div>
+
+      <div class="card">
+        <h2>Chamados por status</h2>
+        <p class="sub">Gráfico de rosca</p>
+        <div class="rosca-area">
+          <div class="rosca">
+            <svg width="190" height="190" viewBox="0 0 190 190" id="svgRosca"></svg>
+            <div class="centro"><strong id="roscaTotal">0</strong><span>chamados</span></div>
+          </div>
+          <ul class="legenda" id="legendaStatus"></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Chamados por técnico</h2>
+        <p class="sub">Barras horizontais</p>
+        <div id="graficoTecnicos"></div>
+      </div>
+    </section>
+
+    <!-- Lista de chamados -->
+    <section class="card">
+      <div class="lista-topo">
+        <div>
+          <h2>Chamados</h2>
+          <p class="sub" style="margin:0">Clique em um chamado para ver os detalhes</p>
+        </div>
+        <div class="filtros">
+          <input id="busca" placeholder="Buscar título ou solicitante...">
+          <select id="filtroStatus"><option value="">Todos os status</option></select>
+          <select id="filtroPrioridade"><option value="">Todas as prioridades</option></select>
+        </div>
+      </div>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Título</th><th>Solicitante</th><th>Prioridade</th><th>Status</th><th>Técnico</th><th>Aberto em</th></tr>
+          </thead>
+          <tbody id="corpoTabela"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Janela de detalhes do chamado -->
+  <div class="fundo-modal" id="fundoModal">
+    <div class="modal">
+      <div class="modal-topo">
+        <div>
+          <div class="num-chamado" id="mNumero"></div>
+          <h3 id="mTitulo"></h3>
+        </div>
+        <button class="fechar" id="btnFechar" title="Fechar">&times;</button>
+      </div>
+      <div class="descricao" id="mDescricao"></div>
+      <div class="detalhes">
+        <div><span>Solicitante</span><div id="mSolicitante"></div></div>
+        <div><span>Técnico</span><div id="mTecnico"></div></div>
+        <div><span>Prioridade</span><div id="mPrioridade"></div></div>
+        <div><span>Status</span><div id="mStatus"></div></div>
+        <div><span>Aberto em</span><div id="mCriado"></div></div>
+        <div><span>Última atualização</span><div id="mAtualizado"></div></div>
+      </div>
+      <div class="acoes">
+        <div>
+          <label for="novoStatus">Alterar status</label>
+          <select id="novoStatus"></select>
+        </div>
+        <div>
+          <label for="novoTecnico">Técnico responsável</label>
+          <select id="novoTecnico"></select>
+        </div>
+        <button class="salvar" id="btnSalvar">Salvar alterações</button>
+        <div id="msgModal"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="dica"></div>
+
+  <script>
+    // [FLUXO] Intervalo de atualização automática (em milissegundos)
+    const INTERVALO = 3000;
+
+    // [FLUXO] Ordem fixa, nomes e cores de cada categoria (mesmas cores do grafico_bash.sh)
+    const PRIORIDADES = [
+      { chave: 'BAIXA', nome: 'Baixa', cor: '#22c55e' },
+      { chave: 'MEDIA', nome: 'Média', cor: '#3b82f6' },
+      { chave: 'ALTA', nome: 'Alta', cor: '#eab308' },
+      { chave: 'CRITICA', nome: 'Crítica', cor: '#ef4444' }
+    ];
+    const STATUS = [
+      { chave: 'ABERTO', nome: 'Aberto', cor: '#eab308' },
+      { chave: 'EM_ANDAMENTO', nome: 'Em andamento', cor: '#3b82f6' },
+      { chave: 'RESOLVIDO', nome: 'Resolvido', cor: '#22c55e' },
+      { chave: 'FECHADO', nome: 'Fechado', cor: '#64748b' }
+    ];
+
+    // [FLUXO] Dados mais recentes recebidos da API
+    let chamados = [];
+    let tecnicos = [];
+    let chamadoAberto = null;
+
+    // ======================= FUNÇÕES DE APOIO =======================
+
+    // [TRANSF] Escapar texto antes de colocar no HTML (evita quebrar a página)
+    function escapar(texto) {
+      const div = document.createElement('div');
+      div.textContent = texto == null ? '' : String(texto);
+      return div.innerHTML;
+    }
+
+    // [TRANSF] Achar o nome e a cor de uma prioridade/status pela chave
+    const infoPrioridade = (chave) => PRIORIDADES.find((p) => p.chave === chave) || { nome: chave, cor: '#64748b' };
+    const infoStatus = (chave) => STATUS.find((s) => s.chave === chave) || { nome: chave, cor: '#64748b' };
+
+    // [TRANSF] Gerar a etiqueta colorida (badge) de prioridade ou status
+    function etiqueta(info) {
+      return '<span class="etiqueta" style="background:' + info.cor + '26;color:' + info.cor + ';border:1px solid ' + info.cor + '66">' + escapar(info.nome) + '</span>';
+    }
+
+    // [TRANSF] Descobrir o nome do técnico pelo ID
+    function nomeTecnico(id) {
+      if (id === null || id === undefined) return 'Sem técnico';
+      const t = tecnicos.find((x) => x.id === id);
+      return t ? t.nome : 'Técnico #' + id;
+    }
+
+    // [TRANSF] Formatar data ISO no padrão brasileiro
+    function formatarData(iso) {
+      return iso ? new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '-';
+    }
+
+    // [FLUXO] Dica que aparece ao passar o mouse sobre os gráficos
+    const dica = document.getElementById('dica');
+    function ligarDica(elemento, texto) {
+      elemento.onmousemove = (e) => {
+        dica.textContent = texto;
+        dica.style.display = 'block';
+        dica.style.left = (e.clientX + 12) + 'px';
+        dica.style.top = (e.clientY + 12) + 'px';
+      };
+      elemento.onmouseleave = () => { dica.style.display = 'none'; };
+    }
+
+    // ======================= GRÁFICOS =======================
+
+    // [FLUXO] Gráfico 1: colunas por prioridade (dados do /api/v1/dashboard)
+    function desenharPrioridade(porPrioridade) {
+      const area = document.getElementById('graficoPrioridade');
+      const eixo = document.getElementById('eixoPrioridade');
+
+      // [TRANSF] A coluna mais alta ocupa 85% da altura; as outras ficam proporcionais
+      const maior = Math.max(1, ...PRIORIDADES.map((p) => (porPrioridade[p.chave] || {}).quantidade || 0));
+
+      // [FLUXO] Cria as colunas só na primeira vez (depois só muda a altura, para animar)
+      if (!area.children.length) {
+        area.innerHTML = PRIORIDADES.map((p) =>
+          '<div class="coluna" id="col-' + p.chave + '"><div class="qtd"></div><div class="bloco" style="background:' + p.cor + ';height:0"></div></div>'
+        ).join('');
+        eixo.innerHTML = PRIORIDADES.map((p) => '<span>' + p.nome + '</span>').join('');
+      }
+
+      PRIORIDADES.forEach((p) => {
+        const item = porPrioridade[p.chave] || { quantidade: 0, percentual: 0 };
+        const col = document.getElementById('col-' + p.chave);
+        col.querySelector('.qtd').textContent = item.quantidade;
+        col.querySelector('.bloco').style.height = (item.quantidade / maior) * 85 + '%';
+        ligarDica(col, p.nome + ': ' + item.quantidade + ' chamado(s) — ' + item.percentual + '%');
+      });
+    }
+
+    // [FLUXO] Gráfico 2: rosca por status (dados do /api/v1/dashboard)
+    function desenharStatus(porStatus, total) {
+      const svg = document.getElementById('svgRosca');
+      const raio = 70;
+      const circunferencia = 2 * Math.PI * raio;
+      const espaco = total > 1 ? 3 : 0; // pequeno espaço entre as fatias
+
+      // [FLUXO] Cria o anel de fundo e uma fatia por status na primeira vez
+      if (!svg.children.length) {
+        svg.innerHTML = '<circle cx="95" cy="95" r="' + raio + '" fill="none" stroke="#1c2740" stroke-width="24"></circle>' +
+          STATUS.map((s) => '<circle class="fatia" id="fatia-' + s.chave + '" cx="95" cy="95" r="' + raio + '" fill="none" stroke="' + s.cor + '" stroke-width="24" stroke-dasharray="0 ' + circunferencia + '"></circle>').join('');
+      }
+
+      // [TRANSF] Cada fatia começa onde a anterior terminou (deslocamento acumulado)
+      let acumulado = 0;
+      STATUS.forEach((s) => {
+        const item = porStatus[s.chave] || { quantidade: 0, percentual: 0 };
+        const tamanho = total ? (item.quantidade / total) * circunferencia : 0;
+        const fatia = document.getElementById('fatia-' + s.chave);
+        const visivel = Math.max(0, tamanho - espaco);
+        fatia.setAttribute('stroke-dasharray', visivel + ' ' + (circunferencia - visivel));
+        fatia.setAttribute('stroke-dashoffset', -acumulado);
+        ligarDica(fatia, s.nome + ': ' + item.quantidade + ' chamado(s) — ' + item.percentual + '%');
+        acumulado += tamanho;
+      });
+
+      // [TRANSF] Atualiza o número do centro e a legenda
+      document.getElementById('roscaTotal').textContent = total;
+      document.getElementById('legendaStatus').innerHTML = STATUS.map((s) => {
+        const item = porStatus[s.chave] || { quantidade: 0, percentual: 0 };
+        return '<li><i style="background:' + s.cor + '"></i>' + s.nome + '<b>' + item.quantidade + ' (' + item.percentual + '%)</b></li>';
+      }).join('');
+    }
+
+    // [FLUXO] Gráfico 3: barras horizontais com quantos chamados cada técnico tem
+    function desenharTecnicos() {
+      const area = document.getElementById('graficoTecnicos');
+
+      // [TRANSF] Contar chamados por técnico (inclui "Sem técnico")
+      const linhas = tecnicos.map((t) => ({
+        nome: t.nome,
+        qtd: chamados.filter((c) => c.tecnicoId === t.id).length,
+        sem: false
+      }));
+      linhas.push({ nome: 'Sem técnico', qtd: chamados.filter((c) => c.tecnicoId === null).length, sem: true });
+
+      // [TRANSF] Ordenar do técnico com mais chamados para o com menos
+      linhas.sort((a, b) => b.qtd - a.qtd);
+      const maior = Math.max(1, ...linhas.map((l) => l.qtd));
+
+      area.innerHTML = linhas.map((l) =>
+        '<div class="linha" title="' + escapar(l.nome) + ': ' + l.qtd + ' chamado(s)">' +
+          '<span class="nome">' + escapar(l.nome) + '</span>' +
+          '<div class="trilho"><div class="barra' + (l.sem ? ' sem' : '') + '" style="width:' + (l.qtd / maior) * 100 + '%"></div></div>' +
+          '<span class="num">' + l.qtd + '</span>' +
+        '</div>'
+      ).join('');
+    }
+
+    // ======================= LISTA DE CHAMADOS =======================
+
+    // [FLUXO] Preencher os filtros de status e prioridade
+    STATUS.forEach((s) => document.getElementById('filtroStatus').insertAdjacentHTML('beforeend', '<option value="' + s.chave + '">' + s.nome + '</option>'));
+    PRIORIDADES.forEach((p) => document.getElementById('filtroPrioridade').insertAdjacentHTML('beforeend', '<option value="' + p.chave + '">' + p.nome + '</option>'));
+    ['busca', 'filtroStatus', 'filtroPrioridade'].forEach((id) => document.getElementById(id).addEventListener('input', desenharTabela));
+
+    // [FLUXO] Montar a tabela de chamados aplicando os filtros escolhidos
+    function desenharTabela() {
+      const busca = document.getElementById('busca').value.trim().toLowerCase();
+      const status = document.getElementById('filtroStatus').value;
+      const prioridade = document.getElementById('filtroPrioridade').value;
+
+      // [TRANSF] Filtrar e ordenar (mais recentes primeiro)
+      const lista = chamados
+        .filter((c) => !status || c.status === status)
+        .filter((c) => !prioridade || c.prioridade === prioridade)
+        .filter((c) => !busca || c.titulo.toLowerCase().includes(busca) || c.solicitante.toLowerCase().includes(busca))
+        .sort((a, b) => b.id - a.id);
+
+      const corpo = document.getElementById('corpoTabela');
+
+      // [ERRO] Nenhum chamado com esses filtros
+      if (!lista.length) {
+        corpo.innerHTML = '<tr><td colspan="7" class="vazio">Nenhum chamado encontrado.</td></tr>';
+        return;
+      }
+
+      corpo.innerHTML = lista.map((c) =>
+        '<tr data-id="' + c.id + '">' +
+          '<td>#' + c.id + '</td>' +
+          '<td><strong>' + escapar(c.titulo) + '</strong></td>' +
+          '<td>' + escapar(c.solicitante) + '</td>' +
+          '<td>' + etiqueta(infoPrioridade(c.prioridade)) + '</td>' +
+          '<td>' + etiqueta(infoStatus(c.status)) + '</td>' +
+          '<td>' + escapar(nomeTecnico(c.tecnicoId)) + '</td>' +
+          '<td>' + formatarData(c.criadoEm) + '</td>' +
+        '</tr>'
+      ).join('');
+    }
+
+    // [FLUXO] Clique em uma linha abre os detalhes do chamado
+    document.getElementById('corpoTabela').addEventListener('click', (e) => {
+      const linha = e.target.closest('tr[data-id]');
+      if (linha) abrirChamado(Number(linha.dataset.id));
+    });
+
+    // ======================= DETALHES DO CHAMADO =======================
+
+    const fundoModal = document.getElementById('fundoModal');
+    const msgModal = document.getElementById('msgModal');
+
+    // [FLUXO] Preencher a janela com os dados do chamado
+    function preencherModal(c) {
+      document.getElementById('mNumero').textContent = 'Chamado #' + c.id;
+      document.getElementById('mTitulo').textContent = c.titulo;
+      document.getElementById('mDescricao').textContent = c.descricao;
+      document.getElementById('mSolicitante').textContent = c.solicitante;
+      document.getElementById('mTecnico').textContent = nomeTecnico(c.tecnicoId);
+      document.getElementById('mPrioridade').innerHTML = etiqueta(infoPrioridade(c.prioridade));
+      document.getElementById('mStatus').innerHTML = etiqueta(infoStatus(c.status));
+      document.getElementById('mCriado').textContent = formatarData(c.criadoEm);
+      document.getElementById('mAtualizado').textContent = formatarData(c.atualizadoEm);
+    }
+
+    // [FLUXO] Abrir a janela de detalhes de um chamado
+    function abrirChamado(id) {
+      const c = chamados.find((x) => x.id === id);
+
+      // [ERRO] Chamado pode ter sido apagado entre uma atualização e outra
+      if (!c) return;
+
+      chamadoAberto = id;
+      preencherModal(c);
+
+      // [TRANSF] Opções de status e de técnico (só técnicos ativos, mais o atual)
+      document.getElementById('novoStatus').innerHTML = STATUS.map((s) =>
+        '<option value="' + s.chave + '"' + (s.chave === c.status ? ' selected' : '') + '>' + s.nome + '</option>'
+      ).join('');
+      const opcoesTecnicos = tecnicos.filter((t) => t.status === 'ATIVO' || t.id === c.tecnicoId);
+      document.getElementById('novoTecnico').innerHTML =
+        '<option value="">Sem técnico</option>' +
+        opcoesTecnicos.map((t) =>
+          '<option value="' + t.id + '"' + (t.id === c.tecnicoId ? ' selected' : '') + '>' + escapar(t.nome) + ' (' + escapar(t.especialidade) + ')</option>'
+        ).join('');
+
+      msgModal.textContent = '';
+      fundoModal.classList.add('aberto');
+    }
+
+    // [FLUXO] Fechar a janela (botão X, clique fora ou tecla Esc)
+    function fecharModal() {
+      fundoModal.classList.remove('aberto');
+      chamadoAberto = null;
+    }
+    document.getElementById('btnFechar').addEventListener('click', fecharModal);
+    fundoModal.addEventListener('click', (e) => { if (e.target === fundoModal) fecharModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharModal(); });
+
+    // [FLUXO] Salvar status/técnico com PATCH /api/v1/chamados/:id
+    document.getElementById('btnSalvar').addEventListener('click', async () => {
+      const botao = document.getElementById('btnSalvar');
+      const valorTecnico = document.getElementById('novoTecnico').value;
+
+      // [TRANSF] Transformar a escolha em JSON (técnico vazio vira null)
+      const alteracoes = {
+        status: document.getElementById('novoStatus').value,
+        tecnicoId: valorTecnico === '' ? null : Number(valorTecnico)
+      };
+
+      botao.disabled = true;
+      try {
+        const resposta = await fetch('/api/v1/chamados/' + chamadoAberto, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(alteracoes)
+        });
+        const dados = await resposta.json();
+
+        // [ERRO] API recusou a alteração (400 ou 404)
+        if (!resposta.ok) {
+          msgModal.style.color = '#f87171';
+          msgModal.textContent = '[ERRO] ' + (dados.erro || 'Não foi possível salvar.') + (dados.detalhes ? ' ' + dados.detalhes.join(' ') : '');
+          return;
+        }
+
+        // [FLUXO] Deu certo: atualiza a janela e o painel na hora
+        msgModal.style.color = '#4ade80';
+        msgModal.textContent = 'Alterações salvas!';
+        await atualizar();
+        preencherModal(dados);
+      } catch (e) {
+        // [ERRO] Servidor fora do ar
+        msgModal.style.color = '#f87171';
+        msgModal.textContent = '[ERRO] Não foi possível conectar ao servidor.';
+      } finally {
+        botao.disabled = false;
+      }
+    });
+
+    // ======================= ATUALIZAÇÃO EM TEMPO REAL =======================
+
+    // [FLUXO] Buscar dados na API e redesenhar tudo
+    async function atualizar() {
+      const indicador = document.getElementById('atualizacao');
+      const erro = document.getElementById('erro');
+
+      try {
+        // [FLUXO] Três chamadas em paralelo: dashboard, chamados e técnicos
+        const [rDash, rCham, rTec] = await Promise.all([
+          fetch('/api/v1/dashboard', { cache: 'no-store' }),
+          fetch('/api/v1/chamados', { cache: 'no-store' }),
+          fetch('/api/v1/tecnicos', { cache: 'no-store' })
+        ]);
+
+        // [ERRO] Alguma rota respondeu com código diferente de 200
+        if (!rDash.ok || !rCham.ok || !rTec.ok) throw new Error('HTTP ' + rDash.status + '/' + rCham.status + '/' + rTec.status);
+
+        const dash = await rDash.json();
+        chamados = await rCham.json();
+        tecnicos = await rTec.json();
+
+        // [TRANSF] Atualizar os números do topo
+        document.getElementById('kTotal').textContent = dash.resumo.total_chamados;
+        document.getElementById('kAbertos').textContent = (dash.por_status.ABERTO || {}).quantidade || 0;
+        document.getElementById('kAndamento').textContent = (dash.por_status.EM_ANDAMENTO || {}).quantidade || 0;
+        document.getElementById('kCriticos').textContent = dash.resumo.criticos_abertos;
+        document.getElementById('kTecnicos').textContent = tecnicos.filter((t) => t.status === 'ATIVO').length;
+
+        // [FLUXO] Redesenhar os gráficos e a lista
+        desenharPrioridade(dash.por_prioridade);
+        desenharStatus(dash.por_status, dash.resumo.total_chamados);
+        desenharTecnicos();
+        desenharTabela();
+
+        // [TRANSF] Formatar a hora da última atualização
+        document.getElementById('hora').textContent = 'Ao vivo • ' + new Date(dash.gerado_em).toLocaleTimeString('pt-BR');
+        indicador.classList.remove('offline');
+        erro.style.display = 'none';
+      } catch (e) {
+        // [ERRO] Servidor fora do ar: avisa na tela e tenta de novo no próximo ciclo
+        indicador.classList.add('offline');
+        document.getElementById('hora').textContent = 'Sem conexão';
+        erro.textContent = '[ERRO] Não foi possível buscar os dados do servidor (' + e.message + '). Tentando novamente...';
+        erro.style.display = 'block';
+      }
+    }
+
+    // [FLUXO] Buscar os dados agora e repetir a cada 3 segundos
+    atualizar();
+    setInterval(atualizar, INTERVALO);
+  </script>
+</body>
+</html>

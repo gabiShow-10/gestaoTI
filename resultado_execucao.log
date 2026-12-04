@@ -1,6 +1,6 @@
 ==================================================
  AUDITORIA DA API - CHAMADOS DE SUPORTE T.I.
- Data/Hora: qui 12 nov 2026 10:09:45 -03
+ Data/Hora: sex 04 dez 2026 13:23:03 -03
  Base: http://localhost:3014/api/v1
 ==================================================
 
@@ -223,11 +223,11 @@
     "titulo": "Sem acesso à internet",
     "descricao": "Setor financeiro sem conexão desde as 8h.",
     "prioridade": "ALTA",
-    "status": "RESOLVIDO",
+    "status": "EM_ANDAMENTO",
     "solicitante": "Setor Financeiro",
     "tecnicoId": 1,
-    "criadoEm": "2026-11-12T13:08:36.330Z",
-    "atualizadoEm": "2026-11-12T13:09:24.777Z"
+    "criadoEm": "2026-12-04T16:20:35.758Z",
+    "atualizadoEm": "2026-12-04T16:20:35.758Z"
   },
   {
     "id": 2,
@@ -237,19 +237,30 @@
     "status": "ABERTO",
     "solicitante": "Setor Comercial",
     "tecnicoId": 2,
-    "criadoEm": "2026-11-12T13:08:36.330Z",
-    "atualizadoEm": "2026-11-12T13:08:36.330Z"
+    "criadoEm": "2026-12-04T16:20:35.758Z",
+    "atualizadoEm": "2026-12-04T16:20:35.758Z"
+  },
+  {
+    "id": 3,
+    "titulo": "Troca de mouse",
+    "descricao": "Mouse da recepção parou de funcionar.",
+    "prioridade": "BAIXA",
+    "status": "ABERTO",
+    "solicitante": "Recepção",
+    "tecnicoId": null,
+    "criadoEm": "2026-12-04T16:20:35.758Z",
+    "atualizadoEm": "2026-12-04T16:20:35.758Z"
   },
   {
     "id": 4,
-    "titulo": "Impressora travada",
-    "descricao": "Papel enroscado",
+    "titulo": "Cafeteira Queimada",
+    "descricao": "A cafeteira não ta funcionando, ninguem sabe o por que.",
     "prioridade": "MEDIA",
-    "solicitante": "RH",
+    "solicitante": "Gabriel Barbosa",
     "status": "ABERTO",
-    "tecnicoId": 1,
-    "criadoEm": "2026-11-12T13:09:09.903Z",
-    "atualizadoEm": "2026-11-12T13:09:09.903Z"
+    "tecnicoId": null,
+    "criadoEm": "2026-12-04T16:21:42.611Z",
+    "atualizadoEm": "2026-12-04T16:21:42.611Z"
   }
 ]
 
@@ -265,19 +276,30 @@
     "status": "ABERTO",
     "solicitante": "Setor Comercial",
     "tecnicoId": 2,
-    "criadoEm": "2026-11-12T13:08:36.330Z",
-    "atualizadoEm": "2026-11-12T13:08:36.330Z"
+    "criadoEm": "2026-12-04T16:20:35.758Z",
+    "atualizadoEm": "2026-12-04T16:20:35.758Z"
+  },
+  {
+    "id": 3,
+    "titulo": "Troca de mouse",
+    "descricao": "Mouse da recepção parou de funcionar.",
+    "prioridade": "BAIXA",
+    "status": "ABERTO",
+    "solicitante": "Recepção",
+    "tecnicoId": null,
+    "criadoEm": "2026-12-04T16:20:35.758Z",
+    "atualizadoEm": "2026-12-04T16:20:35.758Z"
   },
   {
     "id": 4,
-    "titulo": "Impressora travada",
-    "descricao": "Papel enroscado",
+    "titulo": "Cafeteira Queimada",
+    "descricao": "A cafeteira não ta funcionando, ninguem sabe o por que.",
     "prioridade": "MEDIA",
-    "solicitante": "RH",
+    "solicitante": "Gabriel Barbosa",
     "status": "ABERTO",
-    "tecnicoId": 1,
-    "criadoEm": "2026-11-12T13:09:09.903Z",
-    "atualizadoEm": "2026-11-12T13:09:09.903Z"
+    "tecnicoId": null,
+    "criadoEm": "2026-12-04T16:21:42.611Z",
+    "atualizadoEm": "2026-12-04T16:21:42.611Z"
   }
 ]
 
@@ -290,11 +312,11 @@
     "titulo": "Sem acesso à internet",
     "descricao": "Setor financeiro sem conexão desde as 8h.",
     "prioridade": "ALTA",
-    "status": "RESOLVIDO",
+    "status": "EM_ANDAMENTO",
     "solicitante": "Setor Financeiro",
     "tecnicoId": 1,
-    "criadoEm": "2026-11-12T13:08:36.330Z",
-    "atualizadoEm": "2026-11-12T13:09:24.777Z"
+    "criadoEm": "2026-12-04T16:20:35.758Z",
+    "atualizadoEm": "2026-12-04T16:20:35.758Z"
   }
 ]
 
@@ -307,22 +329,11 @@
     "titulo": "Sem acesso à internet",
     "descricao": "Setor financeiro sem conexão desde as 8h.",
     "prioridade": "ALTA",
-    "status": "RESOLVIDO",
+    "status": "EM_ANDAMENTO",
     "solicitante": "Setor Financeiro",
     "tecnicoId": 1,
-    "criadoEm": "2026-11-12T13:08:36.330Z",
-    "atualizadoEm": "2026-11-12T13:09:24.777Z"
-  },
-  {
-    "id": 4,
-    "titulo": "Impressora travada",
-    "descricao": "Papel enroscado",
-    "prioridade": "MEDIA",
-    "solicitante": "RH",
-    "status": "ABERTO",
-    "tecnicoId": 1,
-    "criadoEm": "2026-11-12T13:09:09.903Z",
-    "atualizadoEm": "2026-11-12T13:09:09.903Z"
+    "criadoEm": "2026-12-04T16:20:35.758Z",
+    "atualizadoEm": "2026-12-04T16:20:35.758Z"
   }
 ]
 
@@ -337,8 +348,8 @@
   "solicitante": "RH",
   "status": "ABERTO",
   "tecnicoId": 5,
-  "criadoEm": "2026-11-12T13:09:46.245Z",
-  "atualizadoEm": "2026-11-12T13:09:46.245Z"
+  "criadoEm": "2026-12-04T16:23:03.691Z",
+  "atualizadoEm": "2026-12-04T16:23:03.691Z"
 }
  [PASSOU] prioridade normalizada para maiúsculo: MEDIA
  [PASSOU] status padrão do chamado: ABERTO
@@ -381,8 +392,8 @@
   "solicitante": "RH",
   "status": "ABERTO",
   "tecnicoId": 5,
-  "criadoEm": "2026-11-12T13:09:46.245Z",
-  "atualizadoEm": "2026-11-12T13:09:46.245Z"
+  "criadoEm": "2026-12-04T16:23:03.691Z",
+  "atualizadoEm": "2026-12-04T16:23:03.691Z"
 }
 
 >>> Buscar chamado inexistente (404)
@@ -403,8 +414,8 @@
   "solicitante": "RH",
   "status": "EM_ANDAMENTO",
   "tecnicoId": 5,
-  "criadoEm": "2026-11-12T13:09:46.245Z",
-  "atualizadoEm": "2026-11-12T13:09:46.307Z"
+  "criadoEm": "2026-12-04T16:23:03.691Z",
+  "atualizadoEm": "2026-12-04T16:23:03.754Z"
 }
 
 >>> PUT incompleto (400)
@@ -437,8 +448,8 @@
   "solicitante": "RH",
   "status": "RESOLVIDO",
   "tecnicoId": 5,
-  "criadoEm": "2026-11-12T13:09:46.245Z",
-  "atualizadoEm": "2026-11-12T13:09:46.342Z"
+  "criadoEm": "2026-12-04T16:23:03.691Z",
+  "atualizadoEm": "2026-12-04T16:23:03.784Z"
 }
  [PASSOU] status após o PATCH: RESOLVIDO
 
@@ -490,8 +501,8 @@
   "solicitante": "RH",
   "status": "RESOLVIDO",
   "tecnicoId": null,
-  "criadoEm": "2026-11-12T13:09:46.245Z",
-  "atualizadoEm": "2026-11-12T13:09:46.381Z"
+  "criadoEm": "2026-12-04T16:23:03.691Z",
+  "atualizadoEm": "2026-12-04T16:23:03.826Z"
 }
  [PASSOU] tecnicoId do chamado agora é null: null
 
@@ -508,8 +519,8 @@
     "solicitante": "RH",
     "status": "RESOLVIDO",
     "tecnicoId": null,
-    "criadoEm": "2026-11-12T13:09:46.245Z",
-    "atualizadoEm": "2026-11-12T13:09:46.381Z"
+    "criadoEm": "2026-12-04T16:23:03.691Z",
+    "atualizadoEm": "2026-12-04T16:23:03.826Z"
   }
 }
 
